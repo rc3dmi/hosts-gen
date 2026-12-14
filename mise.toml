@@ -1,0 +1,54 @@
+min_version = "2026.1.0"
+
+[settings]
+lockfile = true
+
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+goreleaser = "2.20.6"
+"go:golang.org/x/tools/gopls" = "latest"
+actionlint = "1.7.12"
+shellcheck = "0.12.0"
+
+[env]
+_.path = ["{{config_root}}/bin"]
+
+[tasks.build]
+description = "Build bin/hosts-gen"
+run = '''
+go build -trimpath -ldflags "-X main.version=$(git describe --tags --always --dirty 2>/dev/null || echo dev) -X main.commit=$(git rev-parse --short HEAD 2>/dev/null || echo none) -X main.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" -o bin/hosts-gen ./cmd/hosts-gen
+'''
+
+[tasks.test]
+description = "Run all tests with race detector"
+run = 'go test -race -p $(( $(nproc) > 2 ? $(nproc) - 2 : 1 )) -tags e2e ./...'
+
+[tasks."test:unit"]
+description = "Run unit tests with coverage"
+run = 'go test -race -p $(( $(nproc) > 2 ? $(nproc) - 2 : 1 )) -coverprofile=coverage.out -covermode=atomic ./internal/... && go tool cover -func=coverage.out | tail -1'
+
+[tasks."test:e2e"]
+description = "Run e2e tests (builds the real binary)"
+run = 'go test -p 1 -tags e2e -count=1 ./e2e/...'
+
+[tasks."test:e2e:container"]
+description = "Render the example and check it as /etc/hosts in a fedora container"
+depends = ["build"]
+run = "scripts/container-e2e.sh"
+
+[tasks.lint]
+description = "Run linters"
+run = ["golangci-lint run", "actionlint", "shellcheck scripts/*.sh"]
+
+[tasks.fmt]
+description = "Format code"
+run = "golangci-lint fmt"
+
+[tasks."golden:update"]
+description = "Regenerate golden files"
+run = "go test ./internal/render/... -update"
+
+[tasks."release:snapshot"]
+description = "Build a local release snapshot"
+run = "goreleaser release --snapshot --clean"
