@@ -1,0 +1,33 @@
+# Managed by Ansible (hosts_file role, hosts-gen). Local changes are overwritten.
+# Loopback entries; do not change.
+# For historical reasons, localhost precedes localhost.localdomain:
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+# See hosts(5) for proper format and other examples:
+# 192.168.1.10 foo.example.org foo
+# 192.168.1.13 bar.example.org bar
+# Added by Docker Desktop
+# To allow the same kube context to work on the host and the container:
+127.0.0.1	kubernetes.docker.internal
+# End of section
+
+# BEGIN blocklist ai
+0.0.0.0 chatgpt.com
+:: chatgpt.com
+0.0.0.0 claude.ai
+:: claude.ai
+0.0.0.0 gemini.google.com
+:: gemini.google.com
+0.0.0.0 openai.com
+:: openai.com
+0.0.0.0 www.chatgpt.com
+:: www.chatgpt.com
+0.0.0.0 www.claude.ai
+:: www.claude.ai
+0.0.0.0 www.gemini.google.com
+:: www.gemini.google.com
+0.0.0.0 www.openai.com
+:: www.openai.com
+0.0.0.0 www.perplexity.ai
+:: www.perplexity.ai
+# END blocklist ai

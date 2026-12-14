@@ -1,0 +1,3 @@
+ok.com
+
+bad_name.com
