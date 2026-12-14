@@ -1,0 +1,18 @@
+127.0.0.1 localhost
+::1 localhost
+# lab lab1
+10.0.0.1 gw.lab1.example.org
+
+# ads
+0.0.0.0 ads.example.com
+0.0.0.0 tracker.example.net
+0.0.0.0 www.ads.example.com
+0.0.0.0 www.keep.example.com
+0.0.0.0 www.tracker.example.net
+
+# social
+0.0.0.0 ads.example.com
+0.0.0.0 social.example.org
+0.0.0.0 www.ads.example.com
+0.0.0.0 www.keep.example.com
+0.0.0.0 www.social.example.org

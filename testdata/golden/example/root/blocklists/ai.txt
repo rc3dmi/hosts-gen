@@ -1,0 +1,7 @@
+# AI sites
+chatgpt.com
+claude.ai  # trailing
+
+OpenAI.com.
+0.0.0.0 gemini.google.com www.perplexity.ai
+chatgpt.com

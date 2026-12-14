@@ -1,0 +1,36 @@
+version: 2
+
+project_name: hosts-gen
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: hosts-gen
+    main: ./cmd/hosts-gen
+    binary: hosts-gen
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .Commit }}
+      - -X main.date={{ .Date }}
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: "hosts-gen_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc

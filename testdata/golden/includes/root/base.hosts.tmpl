@@ -1,0 +1,6 @@
+{{ include "parts/loopback.tmpl" -}}
+{{ include "parts/lab.tmpl" -}}
+{{- range .blocklists }}
+# {{ . }}
+{{ entries (domains (printf "blocklists/%s.txt" .) "blocklists/common.txt" | withWWW) "0.0.0.0" }}
+{{ end -}}
